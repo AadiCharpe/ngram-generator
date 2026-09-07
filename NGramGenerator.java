@@ -1,7 +1,6 @@
 import java.io.FileReader;
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.lang.classfile.instruction.ConstantInstruction.IntrinsicConstantInstruction;
 import java.util.StringTokenizer;
 import java.util.List;
 import java.util.Map;
@@ -45,8 +44,12 @@ public class NGramGenerator {
                 existingMap.put(suffix, count);
 
                 prefixToNGram.put(prefix, existingMap);
+            }
 
-                System.out.println(predictNextWord("said", prefixToNGram));
+            String start = tokenized.get((int) (tokenized.size() * Math.random()));
+            for(int i = 0; i < Math.random() * 100; i++) {
+                System.out.print(start + " ");
+                start = predictNextWord(start, prefixToNGram);
             }
         } catch(IOException e) {
             System.err.println(e);
